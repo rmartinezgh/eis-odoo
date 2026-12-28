@@ -41,6 +41,7 @@ class ResConfigSettings(models.TransientModel):
     eis_transmission_sla_days = fields.Integer(related="company_id.eis_transmission_sla_days", readonly=False)
     eis_deduct_withhold_bus_pt = fields.Boolean(related="company_id.eis_deduct_withhold_bus_pt", readonly=False)
     eis_allow_rbe_vat = fields.Boolean(related="company_id.eis_allow_rbe_vat", readonly=False)
+    eis_callback_enabled = fields.Boolean(related="company_id.eis_callback_enabled", readonly=False)
     eis_fixed_ip_confirmed = fields.Boolean(related="company_id.eis_fixed_ip_confirmed", readonly=False)
     eis_prod_confirm = fields.Boolean(related="company_id.eis_prod_confirm", readonly=False)
 

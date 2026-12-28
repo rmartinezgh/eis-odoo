@@ -575,7 +575,7 @@ class AccountMove(models.Model):
 
             env_mode = move.company_id.eis_mode
             for built in built_docs:
-                # Guarantee DB-level uniqueness of EisUniqueId before insert
+                # sudo(): check EisUniqueId uniqueness across all companies in the database
                 uid = built.eis_unique_id
                 while Doc.sudo().search_count([("eis_unique_id", "=", uid)]):
                     # Rebuild if an extraordinarily rare random collision occurs

@@ -127,6 +127,7 @@ class PhEisSubmission(models.Model):
         doc_list = list(signed_docs)
         for i in range(0, len(doc_list), batch_limit):
             chunk = self.env["ph.eis.document"].concat(*doc_list[i : i + batch_limit])
+            # sudo(): check submit_id uniqueness across all companies in the database
             submit_id = generate_submit_id(cert_no, date_str)
             while self.sudo().search_count([("submit_id", "=", submit_id)]):
                 submit_id = generate_submit_id(cert_no, date_str)

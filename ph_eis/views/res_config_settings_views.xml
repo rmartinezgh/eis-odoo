@@ -137,6 +137,10 @@
                                 <label for="eis_allow_rbe_vat" class="ms-1"/>
                             </div>
                             <div class="mt-1">
+                                <field name="eis_callback_enabled"/>
+                                <label for="eis_callback_enabled" class="ms-1"/>
+                            </div>
+                            <div class="mt-1">
                                 <field name="eis_fixed_ip_confirmed"/>
                                 <label for="eis_fixed_ip_confirmed" class="ms-1"/>
                             </div>

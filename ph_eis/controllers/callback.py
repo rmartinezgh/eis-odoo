@@ -56,6 +56,7 @@ class PhEisCallbackController(http.Controller):
         expected_app_id = (company.eis_prod_app_id if env_type == "production" else company.eis_sandbox_app_id) or ""
         app_secret = company._eis_get_secret("app_secret", env_type)
 
+        # sudo(): auth='none' callback writes sanitized audit log entries
         Log = request.env["ph.eis.log"].sudo()
         try:
             verify_callback_headers(
@@ -77,6 +78,7 @@ class PhEisCallbackController(http.Controller):
             return self._json_response(exc.http_status, "0", error_code=exc.error_code, error_msg=exc.message)
 
         # Locate submission and apply idempotently
+        # sudo(): auth='none' callback updates the matched submission and its documents after HMAC verification
         Submission = request.env["ph.eis.submission"].sudo()
         sub = Submission.search([
             ("company_id", "=", company.id),

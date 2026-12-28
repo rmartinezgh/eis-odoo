@@ -3,6 +3,8 @@
 UPDATE res_company
    SET eis_mode = 'disabled',
        eis_callback_enabled = false,
+       eis_prod_host = NULL,
+       eis_prod_confirm = false,
        eis_prod_enabled_by = NULL,
        eis_prod_enabled_at = NULL,
        eis_last_connection_test_ok = false,
