@@ -69,6 +69,10 @@ Requirements:
   - Official Odoo modules: 'account' and 'l10n_ph'
 
 Installation Steps:
+  IMPORTANT: Do NOT upload this ZIP using Odoo's "Apps -> Import Module" UI.
+  "Import Module" only supports data-only modules and ignores Python code.
+  This module requires self-hosted Odoo 20 (Community/Enterprise) or Odoo.sh.
+
   1. Extract 'ph_eis/' and 'ph_eis_discount/' into your Odoo 20 custom addons folder
      (the folder listed in your odoo.conf 'addons_path').
   2. Configure your Sandbox secrets using templates/ph_eis.env.example
