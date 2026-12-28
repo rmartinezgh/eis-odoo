@@ -5,7 +5,7 @@
     "version": "20.0.1.0.0",
     "category": "Accounting/Localizations/EDI",
     "summary": "Maps Odoo l10n_ph_invoice Senior Citizen, PWD, and Special discount privileges to BIR EIS JSON fields.",
-    "author": "Custom PH EIS Team",
+    "author": "CoreDev",
     "countries": ["ph"],
     "depends": [
         "ph_eis",

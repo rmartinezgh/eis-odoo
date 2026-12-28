@@ -17,7 +17,7 @@ Key features:
 - Signs e-invoice JSON with RS256 JWS and enforces post-signing immutability.
 - Operates directly from the taxpayer's own Odoo server with zero third-party middleware or cloud relay.
 """,
-    "author": "Custom PH EIS Team",
+    "author": "CoreDev",
     "countries": ["ph"],
     "depends": [
         "account",
