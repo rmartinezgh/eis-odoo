@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_eis_tax_mapping_list" model="ir.ui.view">
+        <field name="name">ph.eis.tax.mapping.list</field>
+        <field name="model">ph.eis.tax.mapping</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="tax_group_id"/>
+                <field name="trans_class"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_tax_mapping" model="ir.actions.act_window">
+        <field name="name">EIS Tax Group Mappings</field>
+        <field name="res_model">ph.eis.tax.mapping</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_ph_eis_charge_mapping_list" model="ir.ui.view">
+        <field name="name">ph.eis.charge.mapping.list</field>
+        <field name="model">ph.eis.charge.mapping</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="product_id"/>
+                <field name="charge_type"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_charge_mapping" model="ir.actions.act_window">
+        <field name="name">EIS Other Charge Product Mappings</field>
+        <field name="res_model">ph.eis.charge.mapping</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

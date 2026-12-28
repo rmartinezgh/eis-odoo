@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_move_reversal_ph_eis" model="ir.ui.view">
+        <field name="name">account.move.reversal.form.inherit.ph_eis</field>
+        <field name="model">account.move.reversal</field>
+        <field name="inherit_id" ref="account.view_account_move_reversal"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='reason']" position="after">
+                <field name="eis_is_active" invisible="1"/>
+                <field name="eis_correction_code"
+                       invisible="not eis_is_active"
+                       required="eis_is_active"/>
+                <field name="eis_correction_reason"
+                       invisible="not eis_is_active"
+                       placeholder="Optional remarks for BIR Annex B Rmk1 (max 500 chars)"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

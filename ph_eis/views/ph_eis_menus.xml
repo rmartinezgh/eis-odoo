@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ph_eis_root"
+              name="BIR EIS"
+              parent="account.menu_finance_configuration"
+              sequence="90"
+              groups="ph_eis.group_ph_eis_user"/>
+
+    <menuitem id="menu_ph_eis_dashboard"
+              name="Dashboard &amp; Setup Checklist"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_dashboard"
+              sequence="5"
+              groups="ph_eis.group_ph_eis_user"/>
+
+    <menuitem id="menu_ph_eis_documents"
+              name="EIS Documents"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_document"
+              sequence="10"
+              groups="ph_eis.group_ph_eis_user"/>
+
+    <menuitem id="menu_ph_eis_submissions"
+              name="Batch Submissions"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_submission"
+              sequence="15"
+              groups="ph_eis.group_ph_eis_user"/>
+
+    <menuitem id="menu_ph_eis_downtime"
+              name="Downtime Recovery"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_downtime_wizard"
+              sequence="20"
+              groups="ph_eis.group_ph_eis_manager"/>
+
+    <menuitem id="menu_ph_eis_reconciliation"
+              name="Reconciliation Report"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_reconciliation_wizard"
+              sequence="25"
+              groups="ph_eis.group_ph_eis_user"/>
+
+    <menuitem id="menu_ph_eis_export"
+              name="Export EIS Records (JSON/CSV)"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_export_wizard"
+              sequence="30"
+              groups="ph_eis.group_ph_eis_manager"/>
+
+    <menuitem id="menu_ph_eis_certification"
+              name="Sandbox Certification Runner"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_certification_wizard"
+              sequence="40"
+              groups="ph_eis.group_ph_eis_admin"/>
+
+    <menuitem id="menu_ph_eis_tax_mappings"
+              name="Tax Group Mappings"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_tax_mapping"
+              sequence="50"
+              groups="ph_eis.group_ph_eis_admin"/>
+
+    <menuitem id="menu_ph_eis_charge_mappings"
+              name="Other Charge Product Mappings"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_charge_mapping"
+              sequence="60"
+              groups="ph_eis.group_ph_eis_admin"/>
+
+    <menuitem id="menu_ph_eis_logs"
+              name="Audit Logs"
+              parent="menu_ph_eis_root"
+              action="action_ph_eis_log"
+              sequence="90"
+              groups="ph_eis.group_ph_eis_user"/>
+</odoo>

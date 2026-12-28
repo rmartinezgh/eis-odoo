@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_eis_document_list" model="ir.ui.view">
+        <field name="name">ph.eis.document.list</field>
+        <field name="model">ph.eis.document</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="eis_unique_id"/>
+                <field name="company_invoice_no"/>
+                <field name="move_id"/>
+                <field name="doc_type"/>
+                <field name="trans_class"/>
+                <field name="issue_date"/>
+                <field name="environment"/>
+                <field name="net_amt_pay"/>
+                <field name="state" widget="badge"/>
+                <field name="bir_result_code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_eis_document_form" model="ir.ui.view">
+        <field name="name">ph.eis.document.form</field>
+        <field name="model">ph.eis.document</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_sign" type="object" string="Sign JWS" class="btn-primary" invisible="state != 'validated'" groups="ph_eis.group_ph_eis_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,signed,queued,submitted,accepted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="eis_unique_id" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="company_id" readonly="1"/>
+                            <field name="move_id" readonly="1"/>
+                            <field name="company_invoice_no" readonly="1"/>
+                            <field name="doc_type" readonly="1"/>
+                            <field name="trans_class" readonly="1"/>
+                            <field name="issue_date" readonly="1"/>
+                            <field name="environment" readonly="1"/>
+                            <field name="schema_version" readonly="1"/>
+                        </group>
+                        <group string="Amounts (PHP)">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="tot_net_item_sales" readonly="1"/>
+                            <field name="total_discount" readonly="1"/>
+                            <field name="other_tax_rev" readonly="1"/>
+                            <field name="tot_net_sales_aft_disct" readonly="1"/>
+                            <field name="vat_amt" readonly="1"/>
+                            <field name="withhold_income" readonly="1"/>
+                            <field name="withhold_bus_vat" readonly="1"/>
+                            <field name="withhold_bus_pt" readonly="1"/>
+                            <field name="other_non_tax_charge" readonly="1"/>
+                            <field name="net_amt_pay" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="JSON Payload" name="payload">
+                            <group>
+                                <field name="payload_sha256" readonly="1"/>
+                                <field name="signed_at" readonly="1"/>
+                                <field name="signed_by" readonly="1"/>
+                                <field name="key_pair_id" readonly="1"/>
+                            </group>
+                            <field name="payload_json" readonly="1" widget="text"/>
+                        </page>
+                        <page string="JWS Signature" name="jws">
+                            <field name="jws_token" readonly="1" widget="text"/>
+                        </page>
+                        <page string="Correction &amp; Result" name="result">
+                            <group>
+                                <field name="is_correction" readonly="1"/>
+                                <field name="correction_code" readonly="1"/>
+                                <field name="previous_unique_id" readonly="1"/>
+                                <field name="corrected_document_id" readonly="1"/>
+                                <field name="replacement_document_id" readonly="1"/>
+                                <field name="remarks" readonly="1"/>
+                                <field name="submission_id" readonly="1"/>
+                                <field name="bir_result_code" readonly="1"/>
+                                <field name="bir_result_message" readonly="1"/>
+                                <field name="validation_warnings" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_document" model="ir.actions.act_window">
+        <field name="name">BIR EIS Documents</field>
+        <field name="res_model">ph.eis.document</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_ph_eis_log_list" model="ir.ui.view">
+        <field name="name">ph.eis.log.list</field>
+        <field name="model">ph.eis.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="user_id"/>
+                <field name="action"/>
+                <field name="api_name"/>
+                <field name="http_status"/>
+                <field name="duration_ms"/>
+                <field name="error_code"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_log" model="ir.actions.act_window">
+        <field name="name">BIR EIS Audit Logs</field>
+        <field name="res_model">ph.eis.log</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

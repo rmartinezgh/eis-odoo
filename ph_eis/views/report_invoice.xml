@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend l10n_ph BIR invoice PDF without removing any l10n_ph content -->
+        <template id="report_invoice_document_ph_eis" inherit_id="l10n_ph.report_invoice_document">
+            <!-- Sandbox Watermark Banner -->
+            <xpath expr="//t[@t-set='layout_document_title']" position="before">
+                <t t-set="eis_docs" t-value="o.eis_document_ids.filtered(lambda d: not d.replacement_document_id and d.state != 'rejected')"/>
+                <t t-set="eis_is_sandbox" t-value="o.company_id.eis_mode == 'sandbox' or any(d.environment == 'sandbox' for d in eis_docs)"/>
+            </xpath>
+
+            <xpath expr="//t[@name='invoice_title']/.." position="after">
+                <div t-if="eis_is_sandbox and o.company_id.eis_mode != 'disabled'"
+                     class="alert alert-danger text-center fw-bold fs-4 mt-2 mb-2"
+                     style="border: 2px solid #dc3545; color: #dc3545;">
+                    TEST – NOT A VALID INVOICE
+                </div>
+            </xpath>
+
+            <!-- BIR EIS Unique ID and Permit Details Box (no BIR QR code per spec) -->
+            <xpath expr="//div[@id='total']" position="after">
+                <div t-if="o.company_id.eis_mode != 'disabled' and (eis_docs or o.company_id.eis_pti_number)"
+                     class="mt-3 p-2 border rounded small avoid-page-break-inside">
+                    <strong>BIR Electronic Invoicing System (EIS) Details</strong>
+                    <div t-if="eis_docs">
+                        <span>EIS Unique ID(s): </span>
+                        <span t-out="', '.join(eis_docs.mapped('eis_unique_id'))"/>
+                    </div>
+                    <div t-if="o.company_id.eis_pti_number">
+                        <span>Permit to Issue (PTI) No.: </span>
+                        <span t-field="o.company_id.eis_pti_number"/>
+                        <t t-if="o.company_id.eis_pti_date">
+                            <span> (Date: </span><span t-field="o.company_id.eis_pti_date"/><span>)</span>
+                        </t>
+                    </div>
+                    <div t-if="o.company_id.eis_ptu_number">
+                        <span>PTU / ACCN No.: </span>
+                        <span t-field="o.company_id.eis_ptu_number"/>
+                    </div>
+                    <div t-if="o.company_id._eis_get_active_cert_number()">
+                        <span>EIS Cert No.: </span>
+                        <span t-out="o.company_id._eis_get_active_cert_number()"/>
+                    </div>
+                    <div t-if="o.eis_manual_invoice_no">
+                        <span>Replaced Manual Invoice No.: </span>
+                        <span t-field="o.eis_manual_invoice_no"/>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_ph_eis" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.ph_eis</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="BIR EIS" name="ph_eis_tab" invisible="move_type not in ('out_invoice', 'out_refund')" groups="ph_eis.group_ph_eis_user">
+                    <div class="mb-3">
+                        <button name="action_eis_validate" type="object" string="Validate" class="btn-secondary me-2" invisible="state != 'posted' or eis_has_signed_doc"/>
+                        <button name="action_eis_preview_json" type="object" string="Preview JSON" class="btn-secondary me-2" invisible="state != 'posted'"/>
+                        <button name="action_eis_generate" type="object" string="Generate &amp; Sign" class="btn-primary me-2" invisible="state != 'posted' or eis_has_signed_doc"/>
+                        <button name="action_eis_queue" type="object" string="Send to BIR (Queue)" class="btn-primary me-2" invisible="state != 'posted' or eis_state in ('queued', 'submitted', 'processing', 'accepted')"/>
+                        <button name="action_eis_check_status" type="object" string="Check Status" class="btn-secondary me-2" invisible="eis_state not in ('submitted', 'processing', 'error')"/>
+                        <button name="action_eis_download_json" type="object" string="Download JSON" class="btn-secondary" invisible="not eis_has_signed_doc"/>
+                    </div>
+                    <group>
+                        <group string="EIS Status &amp; Downtime">
+                            <field name="eis_state" widget="badge" readonly="1"/>
+                            <field name="eis_has_signed_doc" invisible="1"/>
+                            <field name="eis_manual_invoice_no" readonly="eis_has_signed_doc"/>
+                            <field name="eis_unregistered_buyer_confirmed" readonly="eis_has_signed_doc"/>
+                            <field name="eis_discount_remarks" readonly="eis_has_signed_doc"/>
+                        </group>
+                        <group string="Correction &amp; Export Details">
+                            <field name="eis_correction_code" readonly="eis_has_signed_doc"/>
+                            <field name="eis_correction_reason" readonly="eis_has_signed_doc"/>
+                            <field name="eis_unmanaged_original_confirmed" readonly="eis_has_signed_doc"/>
+                            <field name="eis_airway_bill_no" readonly="eis_has_signed_doc"/>
+                            <field name="eis_airway_bill_date" readonly="eis_has_signed_doc"/>
+                            <field name="eis_bill_of_lading_no" readonly="eis_has_signed_doc"/>
+                            <field name="eis_bill_of_lading_date" readonly="eis_has_signed_doc"/>
+                        </group>
+                    </group>
+                    <field name="eis_document_ids" readonly="1">
+                        <list>
+                            <field name="eis_unique_id"/>
+                            <field name="trans_class"/>
+                            <field name="doc_type"/>
+                            <field name="environment"/>
+                            <field name="net_amt_pay"/>
+                            <field name="state" widget="badge"/>
+                            <field name="bir_result_code"/>
+                            <field name="bir_result_message"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Bulk Actions on Invoice List -->
+    <record id="action_server_ph_eis_bulk_validate" model="ir.actions.server">
+        <field name="name">BIR EIS: Validate Selected</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('ph_eis.group_ph_eis_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_eis_validate()</field>
+    </record>
+
+    <record id="action_server_ph_eis_bulk_queue" model="ir.actions.server">
+        <field name="name">BIR EIS: Queue for BIR Transmission</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('ph_eis.group_ph_eis_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_eis_queue()</field>
+    </record>
+</odoo>

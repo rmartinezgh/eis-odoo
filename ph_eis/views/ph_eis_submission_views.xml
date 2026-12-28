@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_eis_submission_list" model="ir.ui.view">
+        <field name="name">ph.eis.submission.list</field>
+        <field name="model">ph.eis.submission</field>
+        <field name="arch" type="xml">
+            <list string="BIR EIS Batch Submissions" create="0" delete="0">
+                <field name="submit_id"/>
+                <field name="ack_id"/>
+                <field name="environment"/>
+                <field name="total_count"/>
+                <field name="success_count"/>
+                <field name="fail_count"/>
+                <field name="attempt_count"/>
+                <field name="submitted_at"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state in ('draft', 'sending', 'submitted', 'processing', 'partial')"
+                       decoration-danger="state in ('failed', 'error')"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_eis_submission_form" model="ir.ui.view">
+        <field name="name">ph.eis.submission.form</field>
+        <field name="model">ph.eis.submission</field>
+        <field name="arch" type="xml">
+            <form string="BIR EIS Batch Submission" create="0" delete="0">
+                <header>
+                    <button name="action_send"
+                            string="Send / Retry Now"
+                            type="object"
+                            class="btn-primary"
+                            groups="ph_eis.group_ph_eis_manager"
+                            invisible="state not in ('draft', 'error', 'failed')"/>
+                    <button name="action_poll_result"
+                            string="Check BIR Status"
+                            type="object"
+                            class="btn-secondary"
+                            groups="ph_eis.group_ph_eis_user"
+                            invisible="state in ('draft', 'done')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sending,submitted,processing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="submit_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Submission Details">
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                            <field name="environment" readonly="1"/>
+                            <field name="ack_id" readonly="1"/>
+                            <field name="process_status_code" readonly="1"/>
+                            <field name="fail_reason_code" readonly="1" invisible="not fail_reason_code"/>
+                        </group>
+                        <group string="Counts &amp; Timing">
+                            <field name="total_count" readonly="1"/>
+                            <field name="success_count" readonly="1"/>
+                            <field name="fail_count" readonly="1"/>
+                            <field name="attempt_count" readonly="1"/>
+                            <field name="submitted_at" readonly="1"/>
+                            <field name="last_polled_at" readonly="1"/>
+                            <field name="completed_at" readonly="1"/>
+                            <field name="next_retry_at" readonly="1" invisible="not next_retry_at"/>
+                            <field name="needs_inquiry_before_retry" readonly="1" invisible="not needs_inquiry_before_retry"/>
+                        </group>
+                    </group>
+                    <group string="Last Error" invisible="not last_error">
+                        <field name="last_error" nolabel="1" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="EIS Documents">
+                            <field name="document_ids" readonly="1">
+                                <list>
+                                    <field name="eis_unique_id"/>
+                                    <field name="company_invoice_no"/>
+                                    <field name="trans_class"/>
+                                    <field name="net_amt_pay"/>
+                                    <field name="bir_result_code"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'accepted'"
+                                           decoration-danger="state in ('rejected', 'error')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_submission" model="ir.actions.act_window">
+        <field name="name">BIR EIS Batch Submissions</field>
+        <field name="res_model">ph.eis.submission</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

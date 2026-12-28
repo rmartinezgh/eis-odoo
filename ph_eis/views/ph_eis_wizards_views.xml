@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- JSON Preview Modal -->
+    <record id="view_ph_eis_json_preview_wizard" model="ir.ui.view">
+        <field name="name">ph.eis.json.preview.wizard.form</field>
+        <field name="model">ph.eis.json.preview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="BIR EIS JSON Preview">
+                <group>
+                    <field name="move_id" readonly="1"/>
+                </group>
+                <field name="preview_json" readonly="1" widget="text"/>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Dashboard & 9-Step Setup Checklist -->
+    <record id="view_ph_eis_dashboard_form" model="ir.ui.view">
+        <field name="name">ph.eis.dashboard.form</field>
+        <field name="model">ph.eis.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="BIR EIS Dashboard &amp; Setup Checklist" create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>BIR EIS Dashboard &amp; Setup Checklist</h1>
+                    </div>
+                    <group>
+                        <group string="Status Overview">
+                            <field name="company_id" readonly="1"/>
+                            <field name="eis_mode" widget="badge" readonly="1"/>
+                            <field name="last_connection_ok" readonly="1"/>
+                            <field name="last_connection_at" readonly="1"/>
+                        </group>
+                        <group string="Document Counters">
+                            <field name="pending_count" readonly="1"/>
+                            <field name="accepted_count" readonly="1"/>
+                            <field name="rejected_count" readonly="1"/>
+                            <field name="overdue_count" readonly="1"/>
+                            <field name="sla_days" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="RMC 98-2026 EIS Certification Countdown (6 Months from PTI)">
+                        <field name="cert_deadline" readonly="1" invisible="not cert_deadline"/>
+                        <field name="cert_days_left" readonly="1" invisible="not cert_deadline"/>
+                        <field name="cert_warning" readonly="1"/>
+                    </group>
+                    <div class="mb-3">
+                        <button name="action_open_pending" type="object" string="View Pending Documents" class="btn-secondary me-2"/>
+                        <button name="action_open_rejected" type="object" string="View Rejected / Error" class="btn-secondary me-2"/>
+                        <button name="action_test_connection" type="object" string="Test BIR Connection" class="btn-primary" groups="ph_eis.group_ph_eis_admin"/>
+                    </div>
+                    <group string="Setup Checklist">
+                        <group>
+                            <field name="chk_tin_branch" widget="boolean" readonly="1"/>
+                            <field name="chk_seller_type" widget="boolean" readonly="1"/>
+                            <field name="chk_tax_mapping" widget="boolean" readonly="1"/>
+                            <field name="chk_pti" widget="boolean" readonly="1"/>
+                            <field name="chk_eis_cert" widget="boolean" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="chk_credentials" widget="boolean" readonly="1"/>
+                            <field name="chk_connection_test" widget="boolean" readonly="1"/>
+                            <field name="chk_ptt" widget="boolean" readonly="1"/>
+                            <field name="chk_fixed_ip" widget="boolean" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_dashboard" model="ir.actions.act_window">
+        <field name="name">BIR EIS Dashboard</field>
+        <field name="res_model">ph.eis.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+
+    <!-- Downtime Recovery Wizard -->
+    <record id="view_ph_eis_downtime_wizard_form" model="ir.ui.view">
+        <field name="name">ph.eis.downtime.wizard.form</field>
+        <field name="model">ph.eis.downtime.wizard</field>
+        <field name="arch" type="xml">
+            <form string="BIR EIS Downtime Recovery">
+                <p class="text-muted">
+                    Record BIR-authorized manual invoice numbers issued during system downtime. Each manual invoice
+                    will be replaced with an e-invoice carrying that manual invoice number (CompInvoiceId).
+                </p>
+                <group>
+                    <group>
+                        <field name="company_id" readonly="1"/>
+                        <field name="auto_queue"/>
+                    </group>
+                    <group string="Optional CSV Import (invoice_name,manual_invoice_no)">
+                        <field name="csv_file" filename="csv_filename"/>
+                        <field name="csv_filename" invisible="1"/>
+                        <button name="action_parse_csv" type="object" string="Load CSV Rows" class="btn-secondary"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="company_id" column_invisible="1"/>
+                        <field name="move_id"/>
+                        <field name="manual_invoice_no"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply Downtime Numbers" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_downtime_wizard" model="ir.actions.act_window">
+        <field name="name">Downtime Recovery</field>
+        <field name="res_model">ph.eis.downtime.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Reconciliation Report Wizard -->
+    <record id="view_ph_eis_reconciliation_wizard_form" model="ir.ui.view">
+        <field name="name">ph.eis.reconciliation.wizard.form</field>
+        <field name="model">ph.eis.reconciliation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="BIR EIS Reconciliation Report">
+                <group>
+                    <group>
+                        <field name="company_id" readonly="1"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group string="Summary">
+                        <field name="matched_count" readonly="1"/>
+                        <field name="missing_count" readonly="1"/>
+                        <field name="rejected_count" readonly="1"/>
+                        <field name="mismatch_count" readonly="1"/>
+                    </group>
+                </group>
+                <field name="line_ids" readonly="1">
+                    <list>
+                        <field name="move_id"/>
+                        <field name="invoice_date"/>
+                        <field name="odoo_amount"/>
+                        <field name="eis_amount"/>
+                        <field name="difference"/>
+                        <field name="doc_count"/>
+                        <field name="eis_state"/>
+                        <field name="status" widget="badge"
+                               decoration-success="status == 'matched'"
+                               decoration-warning="status == 'pending'"
+                               decoration-danger="status in ('missing', 'rejected', 'mismatch')"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_compute" type="object" string="Run Reconciliation" class="btn-primary"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_reconciliation_wizard" model="ir.actions.act_window">
+        <field name="name">EIS Reconciliation Report</field>
+        <field name="res_model">ph.eis.reconciliation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Full Data Export Wizard -->
+    <record id="view_ph_eis_export_wizard_form" model="ir.ui.view">
+        <field name="name">ph.eis.export.wizard.form</field>
+        <field name="model">ph.eis.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export BIR EIS Records (JSON + CSV)">
+                <p class="text-muted">
+                    Download a ZIP archive containing all BIR EIS JSON payloads and a CSV manifest with SHA-256
+                    integrity hashes. Private keys, passwords, and API tokens are never included.
+                </p>
+                <group>
+                    <field name="company_id" readonly="1"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="include_jws"/>
+                </group>
+                <footer>
+                    <button name="action_export_archive" type="object" string="Download Export ZIP" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_export_wizard" model="ir.actions.act_window">
+        <field name="name">Export EIS Records (JSON + CSV)</field>
+        <field name="res_model">ph.eis.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Sandbox Certification Test Runner & Evidence Folder -->
+    <record id="view_ph_eis_certification_wizard_form" model="ir.ui.view">
+        <field name="name">ph.eis.certification.wizard.form</field>
+        <field name="model">ph.eis.certification.wizard</field>
+        <field name="arch" type="xml">
+            <form string="BIR EIS Sandbox Certification Runner">
+                <p class="text-muted">
+                    Run the BIR EIS Sandbox Certification test suite (5 steps for polling, or 7 steps with Callback).
+                    Strictly restricted to Sandbox mode. Respects the 10-second BIR sandbox rate limit.
+                </p>
+                <group>
+                    <group>
+                        <field name="company_id" readonly="1"/>
+                        <field name="include_callback"/>
+                    </group>
+                    <group>
+                        <field name="state" widget="badge"
+                               decoration-success="state == 'passed'"
+                               decoration-danger="state == 'failed'"/>
+                        <field name="evidence_attachment_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="step_ids" readonly="1">
+                    <list>
+                        <field name="step_no"/>
+                        <field name="name"/>
+                        <field name="status" widget="badge"
+                               decoration-success="status == 'passed'"
+                               decoration-danger="status == 'failed'"/>
+                        <field name="http_status"/>
+                        <field name="duration_ms"/>
+                        <field name="submit_id"/>
+                        <field name="ack_id"/>
+                        <field name="eis_unique_id"/>
+                        <field name="details"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_test_connection" type="object" string="Test Connection" class="btn-secondary"/>
+                    <button name="action_run_certification" type="object" string="Run Sandbox Certification Suite" class="btn-primary"/>
+                    <button name="action_download_evidence" type="object" string="Download Evidence Folder (.zip)" class="btn-secondary" invisible="not evidence_attachment_id"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_eis_certification_wizard" model="ir.actions.act_window">
+        <field name="name">Sandbox Certification Runner</field>
+        <field name="res_model">ph.eis.certification.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

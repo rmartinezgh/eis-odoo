@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ph_eis" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ph_eis</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Philippines BIR EIS E-Invoicing" id="ph_eis_settings_block" groups="ph_eis.group_ph_eis_admin">
+                    <setting id="ph_eis_mode_setting" string="Operating Mode" help="Default is Disabled. Production requires PTI, EIS Cert, PTT, credentials, and a passed connection test.">
+                        <field name="eis_mode"/>
+                        <div class="mt-2">
+                            <label for="eis_seller_type"/>
+                            <field name="eis_seller_type" class="ms-2"/>
+                        </div>
+                        <div class="mt-2" invisible="eis_mode != 'production'">
+                            <field name="eis_prod_confirm"/>
+                            <label for="eis_prod_confirm" class="ms-1"/>
+                        </div>
+                    </setting>
+                    <setting id="ph_eis_permits_setting" string="BIR Permits &amp; Registration" help="Permit to Issue (PTI), PTU/ACCN, EIS Cert, and Permit to Transmit (PTT).">
+                        <div class="content-group">
+                            <div class="row mt-1">
+                                <label for="eis_registered_name" class="col-lg-4 o_light_label"/>
+                                <field name="eis_registered_name" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_trade_name" class="col-lg-4 o_light_label"/>
+                                <field name="eis_trade_name" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_pti_number" class="col-lg-4 o_light_label"/>
+                                <field name="eis_pti_number" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_pti_date" class="col-lg-4 o_light_label"/>
+                                <field name="eis_pti_date" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_ptu_number" class="col-lg-4 o_light_label"/>
+                                <field name="eis_ptu_number" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_cert_number" class="col-lg-4 o_light_label"/>
+                                <field name="eis_cert_number" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_cert_date" class="col-lg-4 o_light_label"/>
+                                <field name="eis_cert_date" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_ptt_number" class="col-lg-4 o_light_label"/>
+                                <field name="eis_ptt_number" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_ptt_date" class="col-lg-4 o_light_label"/>
+                                <field name="eis_ptt_date" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ph_eis_sandbox_setting" string="Sandbox Credentials &amp; Endpoint" help="Separate sandbox credentials for BIR EIS Certification testing.">
+                        <div class="content-group">
+                            <div class="row mt-1">
+                                <label for="eis_sandbox_cert_number" class="col-lg-4 o_light_label"/>
+                                <field name="eis_sandbox_cert_number" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_sandbox_app_id" class="col-lg-4 o_light_label"/>
+                                <field name="eis_sandbox_app_id" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_sandbox_user_id" class="col-lg-4 o_light_label"/>
+                                <field name="eis_sandbox_user_id" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_sandbox_key_id" class="col-lg-4 o_light_label"/>
+                                <field name="eis_sandbox_key_id" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_sandbox_host" class="col-lg-4 o_light_label"/>
+                                <field name="eis_sandbox_host" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_sandbox_secrets_status" string="Secrets Status" class="col-lg-4 o_light_label"/>
+                                <field name="eis_sandbox_secrets_status" readonly="1" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ph_eis_prod_setting" string="Production Credentials &amp; Endpoint" help="Production API URL is issued by BIR via email after PTT approval.">
+                        <div class="content-group">
+                            <div class="row mt-1">
+                                <label for="eis_prod_app_id" class="col-lg-4 o_light_label"/>
+                                <field name="eis_prod_app_id" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_prod_user_id" class="col-lg-4 o_light_label"/>
+                                <field name="eis_prod_user_id" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_prod_key_id" class="col-lg-4 o_light_label"/>
+                                <field name="eis_prod_key_id" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_prod_host" class="col-lg-4 o_light_label"/>
+                                <field name="eis_prod_host" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_prod_secrets_status" string="Secrets Status" class="col-lg-4 o_light_label"/>
+                                <field name="eis_prod_secrets_status" readonly="1" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ph_eis_security_setting" string="Secret Storage &amp; Rules" help="Private keys sign tax documents. Protect server backups and keep master keys outside the database.">
+                        <div class="content-group">
+                            <div class="row mt-1">
+                                <label for="eis_secret_backend" class="col-lg-4 o_light_label"/>
+                                <field name="eis_secret_backend" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_batch_size" class="col-lg-4 o_light_label"/>
+                                <field name="eis_batch_size" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_timeout_seconds" class="col-lg-4 o_light_label"/>
+                                <field name="eis_timeout_seconds" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="eis_transmission_sla_days" class="col-lg-4 o_light_label"/>
+                                <field name="eis_transmission_sla_days" class="col-lg-8"/>
+                            </div>
+                            <div class="mt-2">
+                                <field name="eis_deduct_withhold_bus_pt"/>
+                                <label for="eis_deduct_withhold_bus_pt" class="ms-1"/>
+                            </div>
+                            <div class="mt-1">
+                                <field name="eis_allow_rbe_vat"/>
+                                <label for="eis_allow_rbe_vat" class="ms-1"/>
+                            </div>
+                            <div class="mt-1">
+                                <field name="eis_fixed_ip_confirmed"/>
+                                <label for="eis_fixed_ip_confirmed" class="ms-1"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

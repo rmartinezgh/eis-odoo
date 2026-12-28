@@ -1,0 +1,28 @@
+id,name,model_id,group_id/id,operation,domain
+access_ph_eis_document_user,ph.eis.document user,ph.eis.document,ph_eis.group_ph_eis_user,cru,
+access_ph_eis_document_manager,ph.eis.document manager,ph.eis.document,ph_eis.group_ph_eis_manager,cru,
+access_ph_eis_document_admin,ph.eis.document admin,ph.eis.document,ph_eis.group_ph_eis_admin,cru,
+rule_ph_eis_document_company,ph.eis.document multi-company,ph.eis.document,,crud,"[('company_id', 'in', company_ids)]"
+access_ph_eis_submission_user,ph.eis.submission user,ph.eis.submission,ph_eis.group_ph_eis_user,cr,
+access_ph_eis_submission_manager,ph.eis.submission manager,ph.eis.submission,ph_eis.group_ph_eis_manager,cru,
+access_ph_eis_submission_admin,ph.eis.submission admin,ph.eis.submission,ph_eis.group_ph_eis_admin,cru,
+rule_ph_eis_submission_company,ph.eis.submission multi-company,ph.eis.submission,,crud,"[('company_id', 'in', company_ids)]"
+access_ph_eis_log_user,ph.eis.log user,ph.eis.log,ph_eis.group_ph_eis_user,cr,
+access_ph_eis_log_manager,ph.eis.log manager,ph.eis.log,ph_eis.group_ph_eis_manager,cr,
+access_ph_eis_log_admin,ph.eis.log admin,ph.eis.log,ph_eis.group_ph_eis_admin,cr,
+rule_ph_eis_log_company,ph.eis.log multi-company,ph.eis.log,,crud,"[('company_id', 'in', company_ids)]"
+access_ph_eis_tax_mapping_user,ph.eis.tax.mapping user,ph.eis.tax.mapping,ph_eis.group_ph_eis_user,r,
+access_ph_eis_tax_mapping_admin,ph.eis.tax.mapping admin,ph.eis.tax.mapping,ph_eis.group_ph_eis_admin,crud,
+rule_ph_eis_tax_mapping_company,ph.eis.tax.mapping multi-company,ph.eis.tax.mapping,,crud,"[('company_id', 'in', company_ids)]"
+access_ph_eis_charge_mapping_user,ph.eis.charge.mapping user,ph.eis.charge.mapping,ph_eis.group_ph_eis_user,r,
+access_ph_eis_charge_mapping_admin,ph.eis.charge.mapping admin,ph.eis.charge.mapping,ph_eis.group_ph_eis_admin,crud,
+rule_ph_eis_charge_mapping_company,ph.eis.charge.mapping multi-company,ph.eis.charge.mapping,,crud,"[('company_id', 'in', company_ids)]"
+access_ph_eis_dashboard_user,ph.eis.dashboard user,ph.eis.dashboard,ph_eis.group_ph_eis_user,crud,
+access_ph_eis_json_preview_user,ph.eis.json.preview.wizard user,ph.eis.json.preview.wizard,ph_eis.group_ph_eis_user,crud,
+access_ph_eis_reconciliation_user,ph.eis.reconciliation.wizard user,ph.eis.reconciliation.wizard,ph_eis.group_ph_eis_user,crud,
+access_ph_eis_reconciliation_line_user,ph.eis.reconciliation.line user,ph.eis.reconciliation.line,ph_eis.group_ph_eis_user,crud,
+access_ph_eis_downtime_manager,ph.eis.downtime.wizard manager,ph.eis.downtime.wizard,ph_eis.group_ph_eis_manager,crud,
+access_ph_eis_downtime_line_manager,ph.eis.downtime.wizard.line manager,ph.eis.downtime.wizard.line,ph_eis.group_ph_eis_manager,crud,
+access_ph_eis_export_manager,ph.eis.export.wizard manager,ph.eis.export.wizard,ph_eis.group_ph_eis_manager,crud,
+access_ph_eis_cert_admin,ph.eis.certification.wizard admin,ph.eis.certification.wizard,ph_eis.group_ph_eis_admin,crud,
+access_ph_eis_cert_step_admin,ph.eis.certification.step admin,ph.eis.certification.step,ph_eis.group_ph_eis_admin,crud,

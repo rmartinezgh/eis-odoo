@@ -1,0 +1,127 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ph_eis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 19:00+0800\n"
+"PO-Revision-Date: 2026-12-28 19:00+0800\n"
+"Last-Translator: ph_eis team\n"
+"Language-Team: Tagalog / Filipino\n"
+"Language: tl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_dashboard
+msgid "Dashboard & Setup Checklist"
+msgstr "Dashboard at Checklist ng Setup"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_documents
+msgid "EIS Documents"
+msgstr "Mga Dokumentong EIS"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_submissions
+msgid "Batch Submissions"
+msgstr "Mga Pagsusumite ng Batch"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_downtime
+msgid "Downtime Recovery"
+msgstr "Pagbawi mula sa Downtime"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_reconciliation
+msgid "Reconciliation Report"
+msgstr "Ulat ng Rekonsilyasyon"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_export
+msgid "Export EIS Records (JSON/CSV)"
+msgstr "I-export ang mga Rekord ng EIS (JSON/CSV)"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_tax_mappings
+msgid "Tax Group Mappings"
+msgstr "Pagmamapa ng Grupo ng Buwis"
+
+#. module: ph_eis
+#: model:ir.ui.menu,name:ph_eis.menu_ph_eis_logs
+msgid "Audit Logs"
+msgstr "Mga Tala ng Audit"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_move_form_ph_eis
+msgid "Validate"
+msgstr "Suriin"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_move_form_ph_eis
+msgid "Preview JSON"
+msgstr "Silipin ang JSON"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_move_form_ph_eis
+msgid "Generate & Sign"
+msgstr "Gumawa at Pirmahan"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_move_form_ph_eis
+msgid "Send to BIR (Queue)"
+msgstr "Ipadala sa BIR (Pila)"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_move_form_ph_eis
+msgid "Check Status"
+msgstr "Tingnan ang Estado"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_move_form_ph_eis
+msgid "Download JSON"
+msgstr "I-download ang JSON"
+
+#. module: ph_eis
+#: model:ir.model.fields,field_description:ph_eis.field_account_move__eis_state
+msgid "EIS Status"
+msgstr "Estado ng EIS"
+
+#. module: ph_eis
+#: model:ir.model.fields,field_description:ph_eis.field_account_move__eis_correction_code
+msgid "EIS Correction Code"
+msgstr "Code ng Pagwawasto sa EIS"
+
+#. module: ph_eis
+#: model:ir.model.fields,field_description:ph_eis.field_account_move__eis_manual_invoice_no
+msgid "Manual Invoice No. (Downtime Recovery)"
+msgstr "Numero ng Manwal na Resibo (Downtime Recovery)"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.report_invoice_document_ph_eis
+msgid "TEST – NOT A VALID INVOICE"
+msgstr "PAGSUBOK – HINDI BALIDONG RESIBO"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_ph_eis_dashboard_form
+msgid "Pending / In Progress"
+msgstr "Nakabinbin / Pinoproseso"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_ph_eis_dashboard_form
+msgid "Accepted by BIR"
+msgstr "Tinanggap ng BIR"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_ph_eis_dashboard_form
+msgid "Rejected / Error"
+msgstr "Tinanggihan / May Mali"
+
+#. module: ph_eis
+#: model_terms:ir.ui.view,arch_db:ph_eis.view_ph_eis_dashboard_form
+msgid "Overdue (Past SLA)"
+msgstr "Lampas sa Takdang Oras (SLA)"
