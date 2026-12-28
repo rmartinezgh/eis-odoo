@@ -1,0 +1,56 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="col-12 text-center">
+            <h1 style="color:#1B3A6B; font-weight:700;">Philippines BIR EIS E-Invoicing (ph_eis)</h1>
+            <p class="lead" style="color:#475569;">
+                Direct taxpayer-to-BIR Electronic Invoicing System (EIS) integration for Odoo 20 (Community &amp; Enterprise).
+            </p>
+            <img src="banner.png" alt="Philippines BIR EIS E-Invoicing Banner" class="img img-fluid rounded shadow-sm my-3" style="max-height:360px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="col-12">
+            <div class="alert alert-info" role="alert">
+                <strong>Direct Deployment Model (RMC 110-2026):</strong>
+                This add-on is licensed for direct installation on the taxpayer's own Odoo infrastructure (self-hosted or Odoo.sh).
+                All signing, encryption, and API communication happen directly from your server to the BIR — with zero third-party middleware,
+                shared cloud relay, or telemetry. Each taxpayer independently obtains their own Permit to Issue (PTI), Sandbox Certification,
+                and Permit to Transmit (PTT) from the BIR.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="col-12">
+            <h2 style="color:#1B3A6B;">Key Features</h2>
+            <ul>
+                <li><strong>Annex B (CAS v2.2) JSON Generation:</strong> Converts posted customer invoices and credit notes into BIR-compliant UTF-8 JSON using exact <code>Decimal</code> (<code>ROUND_HALF_UP</code>) arithmetic.</li>
+                <li><strong>Automatic Mixed-Tax Splitting:</strong> Splits invoices by Tax Group into VATable (<code>01</code>), Zero-Rated (<code>02</code>), VAT-Exempt (<code>03</code>), and Local Sales of RBEs (<code>04</code>) with centavo-exact reconciliation.</li>
+                <li><strong>RS256 JWS Signing &amp; Immutability:</strong> Signs stored JSON payloads with your BIR Key-Pair ID (<code>kid</code>) and enforces ORM-level post-signing immutability on both EIS documents and Odoo invoices.</li>
+                <li><strong>Four Safe Operating Modes:</strong> <code>Disabled</code>, <code>Generate Only</code>, <code>Sandbox</code> (with <em>"TEST – NOT A VALID INVOICE"</em> PDF watermark), and <code>Production</code> (locked behind EIS Administrator role, permits, connection test, and confirmation).</li>
+                <li><strong>Resilient Direct BIR API Client:</strong> Asynchronous queue &amp; polling crons, worker-safe token locking, 10-second sandbox rate limiting, commit-before-send, and lost-connection inquiry-first recovery so no invoice is ever sent twice.</li>
+                <li><strong>Corrections &amp; Downtime Recovery:</strong> Required BIR Correction Codes (<code>01</code>–<code>09</code>) on credit notes, plus a Downtime Recovery wizard (manual entry or CSV import) with duplicate protection.</li>
+                <li><strong>Sandbox Certification Runner &amp; Evidence Folder:</strong> Built-in 5-step (polling) and 7-step (with optional <code>PUT</code> callback) sandbox test runner with sanitized <code>.zip</code> evidence export.</li>
+                <li><strong>Reconciliation, Full Export &amp; Filipino Translation:</strong> Odoo-vs-EIS reconciliation report, customer-owned JSON+CSV+SHA-256 export, and Tagalog/Filipino (<code>tl</code>) translation.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="col-12">
+            <h2 style="color:#1B3A6B;">Requirements</h2>
+            <ul>
+                <li>Odoo 20.0 (Community or Enterprise) — self-hosted or Odoo.sh (not compatible with Odoo Online / Import Module UI).</li>
+                <li>Python 3.12+ (uses only built-in <code>requests</code> and <code>cryptography</code>).</li>
+                <li>Official Odoo modules (auto-activated on install): <code>account</code>, <code>l10n_ph</code>, and <code>l10n_ph_invoice</code> (plus auto-installed companion bridge <code>ph_eis_discount</code>).</li>
+            </ul>
+        </div>
+    </div>
+</section>

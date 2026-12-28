@@ -38,6 +38,9 @@ Key features:
         "views/report_invoice.xml",
         "views/ph_eis_menus.xml",
     ],
+    "images": [
+        "static/description/banner.png",
+    ],
     "installable": True,
     "application": False,
     "license": "OPL-1",

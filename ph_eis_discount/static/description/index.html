@@ -1,0 +1,23 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="col-12 text-center">
+            <h1 style="color:#164E63; font-weight:700;">Philippines BIR EIS Discount Privileges Bridge (ph_eis_discount)</h1>
+            <p class="lead" style="color:#475569;">
+                Automatically bridges Odoo 20's <code>l10n_ph_invoice</code> Senior Citizen, PWD, and Special discount privileges into BIR EIS Annex B JSON.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="col-12">
+            <h2 style="color:#164E63;">What It Does</h2>
+            <ul>
+                <li>Installs automatically whenever both <code>ph_eis</code> and <code>l10n_ph_invoice</code> are present.</li>
+                <li>Reports pre-privilege line amounts in <code>SalesAmt</code> / <code>NetSales</code> and maps Senior Citizen (<code>sc</code>) and PWD (<code>pwd</code>) discounts once at document level (<code>Discount.ScAmt</code> / <code>Discount.PwdAmt</code>) per BIR Annex B.</li>
+                <li>Maps <code>special</code> privileges to line-level <code>SpeDscntAmt</code> with zero double counting.</li>
+            </ul>
+        </div>
+    </div>
+</section>

@@ -11,6 +11,9 @@
         "ph_eis",
         "l10n_ph_invoice",
     ],
+    "images": [
+        "static/description/icon.png",
+    ],
     "auto_install": True,
     "installable": True,
     "license": "OPL-1",
