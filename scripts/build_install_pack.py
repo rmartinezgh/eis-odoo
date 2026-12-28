@@ -66,7 +66,7 @@ Requirements:
   - Odoo 20.0 (Community or Enterprise)
   - Python 3.12+ (uses only built-in 'requests' and 'cryptography')
   - PostgreSQL 16+ (Odoo 20 minimum requirement)
-  - Official Odoo modules: 'account' and 'l10n_ph'
+  - Official Odoo modules (auto-activated on install): 'account', 'l10n_ph', 'l10n_ph_invoice'
 
 Installation Steps:
   IMPORTANT: Do NOT upload this ZIP using Odoo's "Apps -> Import Module" UI.

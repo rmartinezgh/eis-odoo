@@ -22,6 +22,7 @@ Key features:
     "depends": [
         "account",
         "l10n_ph",
+        "l10n_ph_invoice",
     ],
     "data": [
         "security/ph_eis_groups.xml",

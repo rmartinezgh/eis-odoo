@@ -23,9 +23,8 @@
 > **Do NOT use "Apps → Import Module":** Odoo's Import Module UI only supports data-only (XML/CSV) modules and ignores Python files. `ph_eis` requires **self-hosted Odoo 20 (Community or Enterprise)** or **Odoo.sh**.
 
 1. Copy `ph_eis/` and `ph_eis_discount/` into your Odoo 20 custom addons path (`addons_path` in `odoo.conf`) and restart Odoo.
-2. Ensure Odoo's official `account` and `l10n_ph` modules are installed.
-3. Update the Apps list and install **`ph_eis`**.
-   - If `l10n_ph_invoice` is installed, **`ph_eis_discount`** installs automatically to map Senior Citizen (`sc`) and PWD (`pwd`) line discounts to BIR document-level `Discount.ScAmt` / `Discount.PwdAmt`.
+2. Update the Apps list and install **`ph_eis`**.
+   - Installing `ph_eis` automatically activates **`account`**, **`l10n_ph`** (with `l10n_account_withholding_tax`), **`l10n_ph_invoice`**, and **`ph_eis_discount`** (for Senior Citizen, PWD, and Special discount mapping).
 
 ## Fixed Public IP & Network Requirements
 
